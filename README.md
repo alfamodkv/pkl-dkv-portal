@@ -1,7 +1,7 @@
 # PKL DKV Portal
 
 Portal PKL untuk siswa Kelas XII DKV SMK Al Falah Moga — Tahun Ajaran 2026/2027.
-Vite + React + TypeScript + Tailwind v4 + Supabase + Netlify Functions (Claude AI scoring).
+Vite + React + TypeScript + Tailwind v4 + Supabase + Netlify Functions (AI scoring via Gemini/Claude).
 
 ## 1. Setup Supabase (database, auth, storage)
 
@@ -26,17 +26,25 @@ Vite + React + TypeScript + Tailwind v4 + Supabase + Netlify Functions (Claude A
    - Siswa: NIS masing-masing (lihat `scripts/real-students.ts`)
    - Guru/Admin: `DKVGuru2026!` (ganti di `scripts/admins-seed-data.ts` sebelum seeding jika mau beda)
 
-## 2. Setup AI Scoring Assistant (Claude API)
+## 2. Setup AI Scoring Assistant
 
-1. Buat API key di [console.anthropic.com](https://console.anthropic.com) → API Keys → Create Key.
-2. Untuk development lokal, isi `ANTHROPIC_API_KEY` di `.env`.
-3. Untuk production, isi environment variable yang sama di **Netlify → Site settings →
-   Environment variables** (jangan pernah taruh key ini di kode/frontend — sudah diatur lewat
-   Netlify Function di `netlify/functions/ai-score.ts` supaya key tidak terekspos ke browser).
+Ada dua pilihan provider AI, `netlify/functions/ai-score.ts` otomatis pakai Gemini kalau
+`GEMINI_API_KEY` diisi (diprioritaskan), atau Claude kalau hanya `ANTHROPIC_API_KEY` yang diisi.
 
-Jika key belum diisi, tombol "Generate Rekomendasi" di panel AI Scoring Assistant tetap jalan
-memakai heuristik lokal (bukan AI sungguhan) sebagai fallback, jadi aplikasi tidak error saat key
-belum tersedia.
+**Opsi gratis (rekomendasi) — Google Gemini, tanpa kartu kredit:**
+1. Buka [aistudio.google.com/apikey](https://aistudio.google.com/apikey) → login akun Google →
+   **Create API key**.
+2. Isi `GEMINI_API_KEY` di `.env` (lokal) dan di Netlify environment variables (production).
+
+**Opsi berbayar — Claude API:**
+1. Buat API key di [console.anthropic.com](https://console.anthropic.com) → API Keys → Create Key
+   (perlu isi saldo/kartu kredit dulu).
+2. Isi `ANTHROPIC_API_KEY` di `.env` / Netlify env variables. Hanya dipakai kalau `GEMINI_API_KEY`
+   kosong.
+
+Jika kedua key belum diisi, tombol "Generate Rekomendasi" di panel AI Scoring Assistant tetap
+jalan memakai heuristik lokal (bukan AI sungguhan) sebagai fallback, jadi aplikasi tidak error
+saat key belum tersedia.
 
 ## 3. Jalankan secara lokal
 
@@ -57,7 +65,7 @@ Buka `http://localhost:5173`.
 4. Di **Site settings → Environment variables**, tambahkan:
    - `VITE_SUPABASE_URL`
    - `VITE_SUPABASE_ANON_KEY`
-   - `ANTHROPIC_API_KEY`
+   - `GEMINI_API_KEY` (atau `ANTHROPIC_API_KEY` kalau pakai Claude)
 5. Deploy. Setiap push ke branch utama akan otomatis rebuild & redeploy.
 
 ## Struktur penting
@@ -65,7 +73,7 @@ Buka `http://localhost:5173`.
 - `src/` — aplikasi React (halaman, komponen, store Zustand yang terhubung ke Supabase)
 - `supabase/schema.sql` — skema database + Row Level Security + storage bucket
 - `scripts/seed-supabase.ts` — provisioning akun siswa/guru dari data roster asli
-- `netlify/functions/ai-score.ts` — endpoint serverless yang memanggil Claude API
+- `netlify/functions/ai-score.ts` — endpoint serverless yang memanggil Gemini/Claude API
 - `.env.example` — daftar environment variable yang dibutuhkan
 
 ## Akun login
