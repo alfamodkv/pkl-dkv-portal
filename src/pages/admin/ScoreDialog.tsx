@@ -52,7 +52,7 @@ export function ScoreDialog({ submission, onClose }: { submission: Submission | 
       await setAiRecommendation(submission!.id, recommendation)
       setAiIsReal(usedRealAi)
       toast.success(
-        usedRealAi ? 'Rekomendasi Claude AI siap ditinjau' : 'Rekomendasi (mode lokal) siap ditinjau',
+        usedRealAi ? 'Rekomendasi AI siap ditinjau' : 'Rekomendasi (mode lokal) siap ditinjau',
         !usedRealAi
           ? { description: 'Netlify Function AI belum aktif — pakai heuristik lokal sebagai fallback.' }
           : undefined
@@ -187,7 +187,7 @@ export function ScoreDialog({ submission, onClose }: { submission: Submission | 
                 <span className="text-xs text-white/40">Estimasi Skor AI</span>
                 <span className="font-display text-2xl font-bold text-accent">{submission.aiRecommendation.estimatedScore}</span>
                 {aiIsReal !== null && (
-                  <Badge variant={aiIsReal ? 'accent' : 'outline'}>{aiIsReal ? 'Claude AI' : 'Mode lokal'}</Badge>
+                  <Badge variant={aiIsReal ? 'accent' : 'outline'}>{aiIsReal ? 'AI Asli' : 'Mode Lokal'}</Badge>
                 )}
               </div>
               <div className="grid gap-3 sm:grid-cols-2">

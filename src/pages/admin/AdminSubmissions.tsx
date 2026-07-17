@@ -25,7 +25,7 @@ import { ASSIGNMENTS } from '@/data/assignments'
 import { getIcon } from '@/lib/icon-map'
 import { formatDateTime } from '@/lib/utils'
 import { ScoreDialog } from '@/pages/admin/ScoreDialog'
-import type { Submission, SubmissionStatus } from '@/types'
+import type { SubmissionStatus } from '@/types'
 
 const STATUS_META: Record<SubmissionStatus, { label: string; variant: 'default' | 'secondary' | 'accent' | 'outline' | 'success' | 'warning' | 'destructive' }> = {
   submitted: { label: 'Menunggu', variant: 'outline' },
@@ -41,7 +41,10 @@ export default function AdminSubmissions() {
   const [search, setSearch] = useState('')
   const [assignmentFilter, setAssignmentFilter] = useState('all')
   const [statusFilter, setStatusFilter] = useState('all')
-  const [scoring, setScoring] = useState<Submission | null>(null)
+  const [scoringId, setScoringId] = useState<string | null>(null)
+  // Derived (not a snapshot) so the dialog always reflects live store updates —
+  // e.g. right after "Generate Rekomendasi" writes ai_recommendation back to the store.
+  const scoring = scoringId ? (submissions.find((s) => s.id === scoringId) ?? null) : null
 
   const filtered = useMemo(() => {
     return submissions
@@ -173,7 +176,7 @@ export default function AdminSubmissions() {
                         <Button variant="ghost" size="icon" title="Tolak" onClick={() => setStatus(s.id, 'rejected')}>
                           <XCircle className="h-3.5 w-3.5 text-red-400" />
                         </Button>
-                        <Button size="sm" onClick={() => setScoring(s)}>
+                        <Button size="sm" onClick={() => setScoringId(s.id)}>
                           <CheckCircle2 className="h-3.5 w-3.5" /> Nilai
                         </Button>
                       </div>
@@ -193,7 +196,7 @@ export default function AdminSubmissions() {
         </CardContent>
       </Card>
 
-      <ScoreDialog submission={scoring} onClose={() => setScoring(null)} />
+      <ScoreDialog submission={scoring} onClose={() => setScoringId(null)} />
     </div>
   )
 }
