@@ -10,13 +10,13 @@ import {
   UploadCloud,
   CalendarCheck,
   HelpCircle,
-  User,
   LogOut,
   ChevronDown,
   Trophy,
   Images,
   Crown,
   ShieldCheck,
+  KeyRound,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useAuthStore } from '@/store/authStore'
@@ -30,6 +30,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { initials } from '@/lib/utils'
 import { NotificationCenter } from '@/components/shared/NotificationCenter'
+import { ChangePasswordDialog } from '@/components/shared/ChangePasswordDialog'
 
 const NAV_ITEMS = [
   { to: '/about', label: 'Tentang PKL', icon: Info },
@@ -51,6 +52,7 @@ export function Navbar() {
   const navigate = useNavigate()
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [passwordDialogOpen, setPasswordDialogOpen] = useState(false)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -153,10 +155,8 @@ export function Navbar() {
                         <LayoutDashboard className="h-4 w-4 text-white/50" /> Dashboard
                       </Link>
                     </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                      <Link to="/dashboard" className="flex items-center gap-2">
-                        <User className="h-4 w-4 text-white/50" /> Profil
-                      </Link>
+                    <DropdownMenuItem onClick={() => setPasswordDialogOpen(true)} className="flex items-center gap-2">
+                      <KeyRound className="h-4 w-4 text-white/50" /> Ganti Password
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem onClick={handleLogout} className="flex items-center gap-2 text-red-400 focus:bg-red-500/10 focus:text-red-300">
@@ -223,6 +223,8 @@ export function Navbar() {
           )}
         </AnimatePresence>
       </div>
+
+      <ChangePasswordDialog open={passwordDialogOpen} onOpenChange={setPasswordDialogOpen} />
     </header>
   )
 }

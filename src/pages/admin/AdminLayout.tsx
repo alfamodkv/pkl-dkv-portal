@@ -1,9 +1,11 @@
+import { useState } from 'react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
-import { LayoutDashboard, FileStack, Users, Crown, LogOut, ShieldCheck, CalendarCheck } from 'lucide-react'
+import { LayoutDashboard, FileStack, Users, Crown, LogOut, ShieldCheck, CalendarCheck, KeyRound } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { MeshBackground } from '@/components/shared/MeshBackground'
 import { PageTransition } from '@/components/shared/PageTransition'
 import { NotificationCenter } from '@/components/shared/NotificationCenter'
+import { ChangePasswordDialog } from '@/components/shared/ChangePasswordDialog'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { useAuthStore } from '@/store/authStore'
 import { initials } from '@/lib/utils'
@@ -20,6 +22,7 @@ export function AdminLayout() {
   const user = useAuthStore((s) => s.user)
   const logout = useAuthStore((s) => s.logout)
   const navigate = useNavigate()
+  const [passwordDialogOpen, setPasswordDialogOpen] = useState(false)
 
   return (
     <div className="relative min-h-screen">
@@ -67,6 +70,12 @@ export function AdminLayout() {
                 </div>
               </div>
               <button
+                onClick={() => setPasswordDialogOpen(true)}
+                className="focus-ring flex w-full items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm text-white/50 hover:bg-white/5 hover:text-white"
+              >
+                <KeyRound className="h-4 w-4" /> Ganti Password
+              </button>
+              <button
                 onClick={() => {
                   logout()
                   navigate('/')
@@ -92,6 +101,8 @@ export function AdminLayout() {
           </PageTransition>
         </div>
       </div>
+
+      <ChangePasswordDialog open={passwordDialogOpen} onOpenChange={setPasswordDialogOpen} />
     </div>
   )
 }

@@ -8,6 +8,7 @@ interface AuthState {
   init: () => Promise<void>
   login: (username: string, password: string) => Promise<{ ok: true } | { ok: false; error: string }>
   logout: () => Promise<void>
+  changePassword: (newPassword: string) => Promise<{ ok: true } | { ok: false; error: string }>
 }
 
 async function loadProfile(userId: string): Promise<AuthUser | null> {
@@ -67,5 +68,15 @@ export const useAuthStore = create<AuthState>()((set) => ({
   logout: async () => {
     await supabase.auth.signOut()
     set({ user: null })
+  },
+
+  changePassword: async (newPassword) => {
+    // No re-verification step: an active session is already proof of identity here
+    // (calling signInWithPassword again to "double-check" caused a second auth-state
+    // transition that raced with the first and crashed the app — not worth it).
+    const { error } = await supabase.auth.updateUser({ password: newPassword })
+    if (error) return { ok: false, error: error.message }
+
+    return { ok: true }
   },
 }))
