@@ -1,5 +1,6 @@
 // Auto-generated from the school's real roster + PKL placement spreadsheets.
 // Source: Presensi XII DKV 2026_2027.xlsx (MD sheet) + Pemetaan PKL DKV 2026-3.xlsx (Detail Pendamping, cols F-J).
+// Cross-checked: every roster student maps to exactly one placement row and vice versa (66/66).
 // Default password for every student is their own NIS — communicate this to students
 // and encourage them to note it down; there is no self-service password change yet.
 import type { StudentSeed } from './types'
@@ -412,6 +413,18 @@ export const REAL_STUDENTS: StudentSeed[] = [
     company: 'Bikin Kreatif',
     companyCity: 'Baturaden',
     companyAddress: '',
+  },
+  {
+    username: 'ahmad.yusuf',
+    password: '24.218.7961',
+    name: 'Ahmad Rifai Yusuf',
+    nis: '24.218.7961',
+    nisn: '0088497403',
+    gender: 'L',
+    kelas: 'XII DKV 2',
+    company: 'Identic Picture',
+    companyCity: 'Moga',
+    companyAddress: 'Si Kucing, Banyumudal, Kec. Moga, Kabupaten Pemalang, Jawa Tengah 52354 (dekat bumi perkemahan Si Kucing)',
   },
   {
     username: 'alfi.sofinah',
