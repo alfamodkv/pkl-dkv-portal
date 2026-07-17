@@ -31,6 +31,7 @@ import {
 import { initials } from '@/lib/utils'
 import { NotificationCenter } from '@/components/shared/NotificationCenter'
 import { ChangePasswordDialog } from '@/components/shared/ChangePasswordDialog'
+import { Logo } from '@/components/shared/Logo'
 
 const NAV_ITEMS = [
   { to: '/about', label: 'Tentang PKL', icon: Info },
@@ -80,9 +81,7 @@ export function Navbar() {
           )}
         >
           <Link to={user ? '/dashboard' : '/'} className="flex items-center gap-2.5" data-cursor-pointer>
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary via-secondary to-accent font-display text-sm font-bold text-black">
-              DK
-            </div>
+            <Logo className="h-9 w-9" />
             <div className="hidden flex-col leading-tight sm:flex">
               <span className="font-display text-sm font-semibold text-white">PKL DKV Portal</span>
               <span className="text-[10px] text-white/40">SMK Al Falah Moga</span>

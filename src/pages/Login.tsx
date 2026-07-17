@@ -12,6 +12,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
 import { useAuthStore } from '@/store/authStore'
+import { Logo } from '@/components/shared/Logo'
 
 const schema = z.object({
   username: z.string().min(1, 'Username wajib diisi'),
@@ -59,9 +60,7 @@ export default function Login() {
         className="glass-strong relative z-10 w-full max-w-md rounded-3xl border border-white/10 p-8 shadow-2xl sm:p-10"
       >
         <div className="mb-8 flex flex-col items-center text-center">
-          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-primary via-secondary to-accent font-display text-lg font-bold text-black">
-            DK
-          </div>
+          <Logo className="mb-4 h-12 w-12 rounded-2xl" />
           <h1 className="font-display text-2xl font-semibold text-white">Masuk ke Portal</h1>
           <p className="mt-1.5 text-sm text-white/50">PKL DKV Portal · SMK Al Falah Moga</p>
         </div>

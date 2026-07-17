@@ -13,6 +13,7 @@ export function CustomCursor() {
   const dotX = useSpring(cursorX, { damping: 40, stiffness: 900 })
   const dotY = useSpring(cursorY, { damping: 40, stiffness: 900 })
   const raf = useRef<number | null>(null)
+  const lastTarget = useRef<EventTarget | null>(null)
 
   useEffect(() => {
     const touch = window.matchMedia('(pointer: coarse)').matches
@@ -20,14 +21,19 @@ export function CustomCursor() {
     if (touch) return
 
     const move = (e: MouseEvent) => {
-      if (raf.current) cancelAnimationFrame(raf.current)
+      lastTarget.current = e.target
+      if (raf.current) return
       raf.current = requestAnimationFrame(() => {
+        raf.current = null
         cursorX.set(e.clientX)
         cursorY.set(e.clientY)
+        setIsVisible(true)
+        // The closest() DOM walk is the expensive part — only do it once per animation
+        // frame (not once per raw mousemove event, which can fire far more than 60x/sec
+        // on high-poll-rate mice/trackpads and was the main source of input lag).
+        const target = lastTarget.current as HTMLElement
+        setIsPointer(!!target.closest?.('a, button, [role="button"], input, select, textarea, [data-cursor-pointer]'))
       })
-      setIsVisible(true)
-      const target = e.target as HTMLElement
-      setIsPointer(!!target.closest('a, button, [role="button"], input, select, textarea, [data-cursor-pointer]'))
     }
     const leave = () => setIsVisible(false)
 

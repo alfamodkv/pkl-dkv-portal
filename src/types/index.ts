@@ -80,6 +80,7 @@ export interface Student {
   className: string
   company: string
   companyCity: string
+  companyAddress?: string
   supervisor?: string
   avatarSeed: string
   joinedAt: string

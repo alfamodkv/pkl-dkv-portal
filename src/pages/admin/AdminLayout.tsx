@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
-import { LayoutDashboard, FileStack, Users, Crown, LogOut, ShieldCheck, CalendarCheck, KeyRound } from 'lucide-react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { LayoutDashboard, FileStack, Users, Crown, LogOut, ShieldCheck, CalendarCheck, KeyRound, Menu, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { MeshBackground } from '@/components/shared/MeshBackground'
 import { PageTransition } from '@/components/shared/PageTransition'
 import { NotificationCenter } from '@/components/shared/NotificationCenter'
 import { ChangePasswordDialog } from '@/components/shared/ChangePasswordDialog'
+import { Logo } from '@/components/shared/Logo'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { useAuthStore } from '@/store/authStore'
 import { initials } from '@/lib/utils'
@@ -23,6 +25,12 @@ export function AdminLayout() {
   const logout = useAuthStore((s) => s.logout)
   const navigate = useNavigate()
   const [passwordDialogOpen, setPasswordDialogOpen] = useState(false)
+  const [mobileNavOpen, setMobileNavOpen] = useState(false)
+
+  function handleLogout() {
+    logout()
+    navigate('/')
+  }
 
   return (
     <div className="relative min-h-screen">
@@ -31,9 +39,7 @@ export function AdminLayout() {
         <aside className="hidden w-64 shrink-0 lg:block">
           <div className="glass sticky top-6 flex h-[calc(100vh-3rem)] flex-col rounded-3xl border border-border p-5">
             <Link to="/admin" className="mb-8 flex items-center gap-2.5 px-1">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary via-secondary to-accent font-display text-sm font-bold text-black">
-                DK
-              </div>
+              <Logo className="h-9 w-9" />
               <div className="leading-tight">
                 <p className="font-display text-sm font-semibold text-white">Admin Panel</p>
                 <p className="text-[10px] text-white/40">PKL DKV Portal</p>
@@ -76,10 +82,7 @@ export function AdminLayout() {
                 <KeyRound className="h-4 w-4" /> Ganti Password
               </button>
               <button
-                onClick={() => {
-                  logout()
-                  navigate('/')
-                }}
+                onClick={handleLogout}
                 className="focus-ring flex w-full items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm text-red-400 hover:bg-red-500/10"
               >
                 <LogOut className="h-4 w-4" /> Keluar
@@ -90,9 +93,69 @@ export function AdminLayout() {
 
         <div className="min-w-0 flex-1">
           <div className="mb-6 flex items-center justify-between lg:hidden">
-            <p className="font-display text-lg font-semibold text-white">Admin Panel</p>
-            <NotificationCenter />
+            <Link to="/admin" className="flex items-center gap-2">
+              <Logo className="h-8 w-8" />
+              <p className="font-display text-lg font-semibold text-white">Admin Panel</p>
+            </Link>
+            <div className="flex items-center gap-1.5">
+              <NotificationCenter />
+              <button
+                onClick={() => setMobileNavOpen((o) => !o)}
+                className="focus-ring rounded-full p-2 text-white/70 hover:bg-white/10"
+                aria-label="Buka menu admin"
+              >
+                {mobileNavOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              </button>
+            </div>
           </div>
+
+          <AnimatePresence>
+            {mobileNavOpen && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                exit={{ opacity: 0, height: 0 }}
+                className="glass-strong mb-6 overflow-hidden rounded-2xl border border-white/10 lg:hidden"
+              >
+                <nav className="flex flex-col gap-1 p-3">
+                  {NAV.map((item) => (
+                    <NavLink
+                      key={item.to}
+                      to={item.to}
+                      end={item.end}
+                      onClick={() => setMobileNavOpen(false)}
+                      className={({ isActive }) =>
+                        cn(
+                          'flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors',
+                          isActive ? 'bg-white/10 text-white' : 'text-white/60 hover:bg-white/5 hover:text-white'
+                        )
+                      }
+                    >
+                      <item.icon className="h-4 w-4" />
+                      {item.label}
+                    </NavLink>
+                  ))}
+                  <div className="my-1 border-t border-border" />
+                  <button
+                    onClick={() => {
+                      setMobileNavOpen(false)
+                      setPasswordDialogOpen(true)
+                    }}
+                    className="focus-ring flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm text-white/60 hover:bg-white/5 hover:text-white"
+                  >
+                    <KeyRound className="h-4 w-4" /> Ganti Password
+                  </button>
+                  <button
+                    onClick={handleLogout}
+                    className="focus-ring flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm text-red-400 hover:bg-red-500/10"
+                  >
+                    <LogOut className="h-4 w-4" /> Keluar
+                  </button>
+                </nav>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
           <div className="mb-6 hidden justify-end lg:flex">
             <NotificationCenter />
           </div>

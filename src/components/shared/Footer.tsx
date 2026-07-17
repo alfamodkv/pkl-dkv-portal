@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { AtSign, Globe, MessageCircle } from 'lucide-react'
+import { Logo } from '@/components/shared/Logo'
 
 export function Footer() {
   return (
@@ -8,9 +9,7 @@ export function Footer() {
         <div className="flex flex-col items-start justify-between gap-8 md:flex-row">
           <div className="max-w-sm space-y-3">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary via-secondary to-accent font-display text-sm font-bold text-black">
-                DK
-              </div>
+              <Logo className="h-9 w-9" />
               <span className="font-display text-sm font-semibold text-white">PKL DKV Portal</span>
             </div>
             <p className="text-sm text-white/45">

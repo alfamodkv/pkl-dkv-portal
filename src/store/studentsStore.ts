@@ -39,6 +39,7 @@ export const useStudentsStore = create<StudentsState>()((set, get) => ({
       className: row.kelas ?? '',
       company: row.company ?? '',
       companyCity: row.company_city ?? '',
+      companyAddress: row.company_address ?? undefined,
       supervisor: undefined,
       avatarSeed: row.avatar_seed ?? row.username,
       joinedAt: row.created_at,

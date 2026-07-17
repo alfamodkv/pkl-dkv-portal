@@ -71,7 +71,10 @@ export function NotificationCenter() {
         <DropdownMenuSeparator />
         <div className="max-h-96 overflow-y-auto">
           {mine.length === 0 && (
-            <p className="px-2.5 py-6 text-center text-sm text-white/40">Belum ada notifikasi.</p>
+            <div className="flex flex-col items-center gap-2 px-2.5 py-8 text-center">
+              <Bell className="h-6 w-6 text-white/20" />
+              <p className="text-sm text-white/40">Belum ada notifikasi saat ini.</p>
+            </div>
           )}
           {mine.map((n) => {
             const Icon = ICONS[n.type] ?? Bell

@@ -5,23 +5,43 @@ import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Progress } from '@/components/ui/progress'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { ExportButtons } from '@/components/shared/ExportButtons'
 import { useDataStore } from '@/store/dataStore'
 import { useStudentsStore } from '@/store/studentsStore'
 import { MIN_ASSIGNMENTS_REQUIRED } from '@/data/assignments'
 import { initials } from '@/lib/utils'
 
+const ALL = '__all__'
+
 export default function AdminStudents() {
   const submissions = useDataStore((s) => s.submissions)
   const students = useStudentsStore((s) => s.students)
   const fetchStudents = useStudentsStore((s) => s.fetchStudents)
   const [search, setSearch] = useState('')
+  const [classFilter, setClassFilter] = useState(ALL)
+  const [companyFilter, setCompanyFilter] = useState(ALL)
+  const [cityFilter, setCityFilter] = useState(ALL)
 
   useEffect(() => {
     fetchStudents()
   }, [fetchStudents])
 
+  const classOptions = useMemo(
+    () => Array.from(new Set(students.map((s) => s.className).filter(Boolean))).sort(),
+    [students]
+  )
+  const companyOptions = useMemo(
+    () => Array.from(new Set(students.map((s) => s.company).filter(Boolean))).sort(),
+    [students]
+  )
+  const cityOptions = useMemo(
+    () => Array.from(new Set(students.map((s) => s.companyCity).filter(Boolean))).sort(),
+    [students]
+  )
+
   const rows = useMemo(() => {
+    const q = search.toLowerCase()
     return students
       .map((student) => {
         const mine = submissions.filter((s) => s.studentId === student.id)
@@ -37,9 +57,22 @@ export default function AdminStudents() {
           progress: Math.min(100, Math.round((approved.length / MIN_ASSIGNMENTS_REQUIRED) * 100)),
         }
       })
-      .filter((r) => r.student.name.toLowerCase().includes(search.toLowerCase()) || r.student.nis.includes(search))
+      .filter((r) => classFilter === ALL || r.student.className === classFilter)
+      .filter((r) => companyFilter === ALL || r.student.company === companyFilter)
+      .filter((r) => cityFilter === ALL || r.student.companyCity === cityFilter)
+      .filter((r) => {
+        if (!q) return true
+        return (
+          r.student.name.toLowerCase().includes(q) ||
+          r.student.nis.includes(search) ||
+          r.student.className.toLowerCase().includes(q) ||
+          r.student.company.toLowerCase().includes(q) ||
+          r.student.companyCity.toLowerCase().includes(q) ||
+          (r.student.companyAddress ?? '').toLowerCase().includes(q)
+        )
+      })
       .sort((a, b) => b.progress - a.progress)
-  }, [students, submissions, search])
+  }, [students, submissions, search, classFilter, companyFilter, cityFilter])
 
   const notStarted = rows.filter((r) => r.submitted === 0)
 
@@ -62,7 +95,9 @@ export default function AdminStudents() {
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <h1 className="font-display text-3xl font-semibold text-white">Siswa</h1>
-          <p className="mt-1 text-sm text-white/50">{students.length} siswa PKL · {notStarted.length} belum mengumpulkan tugas</p>
+          <p className="mt-1 text-sm text-white/50">
+            {rows.length === students.length ? `${students.length} siswa PKL` : `${rows.length} dari ${students.length} siswa`} · {notStarted.length} belum mengumpulkan tugas
+          </p>
         </div>
         <ExportButtons
           filenamePrefix="students-progress"
@@ -84,10 +119,50 @@ export default function AdminStudents() {
       )}
 
       <Card>
-        <CardContent className="p-4">
+        <CardContent className="space-y-3 p-4">
           <div className="relative">
             <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-white/40" />
-            <Input placeholder="Cari nama atau NIS..." className="pl-11" value={search} onChange={(e) => setSearch(e.target.value)} />
+            <Input
+              placeholder="Cari nama, NIS, kelas, tempat PKL, atau alamat..."
+              className="pl-11"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <Select value={classFilter} onValueChange={setClassFilter}>
+              <SelectTrigger>
+                <SelectValue placeholder="Semua kelas" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value={ALL}>Semua kelas</SelectItem>
+                {classOptions.map((c) => (
+                  <SelectItem key={c} value={c}>{c}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <Select value={companyFilter} onValueChange={setCompanyFilter}>
+              <SelectTrigger>
+                <SelectValue placeholder="Semua tempat PKL" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value={ALL}>Semua tempat PKL</SelectItem>
+                {companyOptions.map((c) => (
+                  <SelectItem key={c} value={c}>{c}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <Select value={cityFilter} onValueChange={setCityFilter}>
+              <SelectTrigger>
+                <SelectValue placeholder="Semua kota/kecamatan" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value={ALL}>Semua kota/kecamatan</SelectItem>
+                {cityOptions.map((c) => (
+                  <SelectItem key={c} value={c}>{c}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
         </CardContent>
       </Card>
