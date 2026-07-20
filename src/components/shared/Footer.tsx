@@ -10,7 +10,7 @@ export function Footer() {
           <div className="max-w-sm space-y-3">
             <div className="flex items-center gap-2.5">
               <Logo className="h-9 w-9" />
-              <span className="font-display text-sm font-semibold text-white">PKL DKV Portal</span>
+              <span className="font-display text-sm font-semibold text-white">Sigap PKL</span>
             </div>
             <p className="text-sm text-white/45">
               Pusat informasi, pengumpulan tugas, dan presensi untuk siswa Kelas XII DKV SMK Al Falah
@@ -52,7 +52,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-border pt-6 text-xs text-white/30 sm:flex-row">
-          <span>&copy; 2026 PKL DKV Portal · SMK Al Falah Moga. Dibuat untuk Kelas XII DKV.</span>
+          <span>&copy; 2026 Sigap PKL · SMK Al Falah Moga. Dibuat untuk Kelas XII DKV.</span>
           <span>Tahun Ajaran 2026/2027 · Semester 1</span>
         </div>
       </div>

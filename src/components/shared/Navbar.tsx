@@ -83,7 +83,7 @@ export function Navbar() {
           <Link to={user ? '/dashboard' : '/'} className="flex items-center gap-2.5" data-cursor-pointer>
             <Logo className="h-9 w-9" />
             <div className="hidden flex-col leading-tight sm:flex">
-              <span className="font-display text-sm font-semibold text-white">PKL DKV Portal</span>
+              <span className="font-display text-sm font-semibold text-white">Sigap PKL</span>
               <span className="text-[10px] text-white/40">SMK Al Falah Moga</span>
             </div>
           </Link>

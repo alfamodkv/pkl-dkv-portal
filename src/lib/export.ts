@@ -23,7 +23,7 @@ export async function exportToExcel(
   const headers = Object.keys(rows[0])
 
   const workbook = new ExcelJS.Workbook()
-  workbook.creator = 'PKL DKV Portal'
+  workbook.creator = 'Sigap PKL'
   workbook.created = new Date()
 
   const sheet = workbook.addWorksheet(sheetName)

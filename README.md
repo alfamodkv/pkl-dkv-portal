@@ -1,4 +1,4 @@
-# PKL DKV Portal
+# Sigap PKL
 
 Portal PKL untuk siswa Kelas XII DKV SMK Al Falah Moga — Tahun Ajaran 2026/2027.
 Vite + React + TypeScript + Tailwind v4 + Supabase + Netlify Functions (AI scoring via Gemini/Claude).

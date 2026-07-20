@@ -42,7 +42,7 @@ export function AdminLayout() {
               <Logo className="h-9 w-9" />
               <div className="leading-tight">
                 <p className="font-display text-sm font-semibold text-white">Admin Panel</p>
-                <p className="text-[10px] text-white/40">PKL DKV Portal</p>
+                <p className="text-[10px] text-white/40">Sigap PKL</p>
               </div>
             </Link>
             <nav className="flex flex-1 flex-col gap-1">

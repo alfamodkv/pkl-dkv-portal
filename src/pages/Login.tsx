@@ -62,7 +62,7 @@ export default function Login() {
         <div className="mb-8 flex flex-col items-center text-center">
           <Logo className="mb-4 h-12 w-12 rounded-2xl" />
           <h1 className="font-display text-2xl font-semibold text-white">Masuk ke Portal</h1>
-          <p className="mt-1.5 text-sm text-white/50">PKL DKV Portal · SMK Al Falah Moga</p>
+          <p className="mt-1.5 text-sm text-white/50">Sigap PKL · SMK Al Falah Moga</p>
         </div>
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
